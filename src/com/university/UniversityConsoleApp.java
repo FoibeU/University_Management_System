@@ -46,6 +46,7 @@ public class UniversityConsoleApp {
                     case 6: listCourses(); break;
                     case 7: enrollStudent(); break;
                     case 8: viewStudentsWithCourses(); break;
+                    case 9: updateGrade(); break;
                     default: System.out.println("Unknown option, choose a number from the menu.");
                 }
             } catch (IllegalArgumentException | IllegalStateException e) {
@@ -68,6 +69,7 @@ public class UniversityConsoleApp {
         System.out.println("6. List courses");
         System.out.println("7. Enroll student in course");
         System.out.println("8. View students with their courses");
+        System.out.println("9. Update enrollment grade");
         System.out.println("0. Exit");
     }
 
@@ -203,5 +205,24 @@ public class UniversityConsoleApp {
                         + "  grade: " + (e.getGrade() == null ? "not graded" : e.getGrade()));
             }
         }
+    }
+
+    /** Update enrollment: records or changes a student's grade in a course. */
+    private static void updateGrade() throws SQLException {
+        int studentId = readInt("Student ID: ");
+        int courseId = readInt("Course ID: ");
+        String text = readText("Grade from 0.0 to 4.0 (or 'none' to clear): ");
+        Double grade;
+        if (text.equalsIgnoreCase("none")) {
+            grade = null;
+        } else {
+            try {
+                grade = Double.parseDouble(text);
+            } catch (NumberFormatException e) {
+                throw new IllegalArgumentException("'" + text + "' is not a valid grade");
+            }
+        }
+        service.updateGrade(studentId, courseId, grade);
+        System.out.println("Grade updated.");
     }
 }
