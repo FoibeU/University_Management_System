@@ -41,7 +41,7 @@ INSERT INTO courses (code, title, credits, capacity) VALUES
     ('CS101', 'Introduction to Java',  4, 30),
     ('MA110', 'Discrete Mathematics',  3, 30),
     ('IS301', 'Database Systems',      3, 25),
-    ('IS301', 'Database Systems',      3, 25);
+    ('CS201', 'Data Structures',       4, 30);
 
 INSERT INTO enrollments (student_id, course_id, grade) VALUES
     (1, 1, 4.0), (1, 2, 3.3),
