@@ -47,6 +47,7 @@ public class UniversityConsoleApp {
                     case 7: enrollStudent(); break;
                     case 8: viewStudentsWithCourses(); break;
                     case 9: updateGrade(); break;
+                    case 10: removeFromCourse(); break;
                     default: System.out.println("Unknown option, choose a number from the menu.");
                 }
             } catch (IllegalArgumentException | IllegalStateException e) {
@@ -70,6 +71,7 @@ public class UniversityConsoleApp {
         System.out.println("7. Enroll student in course");
         System.out.println("8. View students with their courses");
         System.out.println("9. Update enrollment grade");
+        System.out.println("10. Remove student from course");
         System.out.println("0. Exit");
     }
 
@@ -224,5 +226,13 @@ public class UniversityConsoleApp {
         }
         service.updateGrade(studentId, courseId, grade);
         System.out.println("Grade updated.");
+    }
+
+    /** Removes a student from one course without deleting the student. */
+    private static void removeFromCourse() throws SQLException {
+        int studentId = readInt("Student ID: ");
+        int courseId = readInt("Course ID: ");
+        service.unenroll(studentId, courseId);
+        System.out.println("Student removed from the course.");
     }
 }
