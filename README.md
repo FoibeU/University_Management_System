@@ -14,7 +14,7 @@ How to run it
 5. Right-click the src folder and choose Mark Directory as → Sources Root.
 6. Open UniversityConsoleApp.java and click the green run button next to main.
 
-   How the project is organised
+   How to Contribute to this project
    --------------------------------
  Anyone is welcome to improve this project. Please follow these steps so that every change can be reviewed before it is added.
 1. Fork the repository. Click the Fork button at the top of this page to make your own copy on GitHub.
