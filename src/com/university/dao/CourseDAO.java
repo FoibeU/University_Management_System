@@ -12,7 +12,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-/** All SQL for the courses table. */
+
 public class CourseDAO implements GenericDAO<Course> {
 
     @Override

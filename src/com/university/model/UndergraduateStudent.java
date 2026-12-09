@@ -1,6 +1,5 @@
 package com.university.model;
 
-/** Undergraduate GPA = credit-weighted average of all graded courses. */
 public class UndergraduateStudent extends Student {
 
     private int yearLevel;

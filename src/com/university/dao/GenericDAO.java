@@ -4,10 +4,6 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Optional;
 
-/**
- * The CRUD operations every DAO must have, written once using generics.
- * T is the type the DAO works with (Student, Course, ...).
- */
 public interface GenericDAO<T> {
 
     T save(T entity) throws SQLException;

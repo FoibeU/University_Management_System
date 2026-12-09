@@ -77,8 +77,6 @@ public class Course {
     public void setInstructor(Instructor instructor) {
         this.instructor = instructor;
     }
-
-    /** Course codes are unique, so they decide equality (needed for Set and Map keys). */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

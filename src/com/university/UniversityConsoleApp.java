@@ -13,14 +13,13 @@ import java.sql.SQLException;
 import java.util.List;
 import java.util.Scanner;
 
-/** Lab 3: console application that combines Lab 1 (model) and Lab 2 (database). */
+//Lab 3
 public class UniversityConsoleApp {
 
     private static final Scanner scanner = new Scanner(System.in);
     private static final UniversityService service = new UniversityService();
 
     public static void main(String[] args) {
-        // Check the database before showing the menu
         try (Connection conn = DatabaseConnection.getConnection()) {
             System.out.println("Connected to the database.");
         } catch (SQLException e) {
@@ -51,7 +50,6 @@ public class UniversityConsoleApp {
                     default: System.out.println("Unknown option, choose a number from the menu.");
                 }
             } catch (IllegalArgumentException | IllegalStateException e) {
-                // invalid values (bad email, grade out of range...) and broken rules (course full...)
                 System.out.println("Error: " + e.getMessage());
             } catch (SQLException e) {
                 System.out.println("Database error: " + describe(e));
@@ -75,9 +73,6 @@ public class UniversityConsoleApp {
         System.out.println("0. Exit");
     }
 
-    // ---------- safe input ----------
-
-    /** Keeps asking until the user types a whole number. */
     private static int readInt(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -89,8 +84,6 @@ public class UniversityConsoleApp {
             }
         }
     }
-
-    /** Keeps asking until the user types something. */
     private static String readText(String prompt) {
         while (true) {
             System.out.print(prompt);
@@ -101,8 +94,6 @@ public class UniversityConsoleApp {
             System.out.println("This field cannot be empty.");
         }
     }
-
-    /** Turns PostgreSQL error codes into messages a user understands. */
     private static String describe(SQLException e) {
         String code = e.getSQLState();
         if ("23505".equals(code)) {
@@ -116,8 +107,6 @@ public class UniversityConsoleApp {
         }
         return e.getMessage();
     }
-
-    // ---------- students ----------
 
     private static void addStudent() throws SQLException {
         String firstName = readText("First name: ");
@@ -185,7 +174,6 @@ public class UniversityConsoleApp {
         }
     }
 
-    // ---------- enrollments ----------
 
     private static void enrollStudent() throws SQLException {
         int studentId = readInt("Student ID: ");
@@ -193,8 +181,6 @@ public class UniversityConsoleApp {
         service.enroll(studentId, courseId);
         System.out.println("Student enrolled.");
     }
-
-    /** Uses the JOIN query in StudentDAO.findAllWithCourses(). */
     private static void viewStudentsWithCourses() throws SQLException {
         List<Student> students = service.listStudentsWithCourses();
         for (Student s : students) {
@@ -208,8 +194,6 @@ public class UniversityConsoleApp {
             }
         }
     }
-
-    /** Update enrollment: records or changes a student's grade in a course. */
     private static void updateGrade() throws SQLException {
         int studentId = readInt("Student ID: ");
         int courseId = readInt("Course ID: ");
@@ -227,8 +211,6 @@ public class UniversityConsoleApp {
         service.updateGrade(studentId, courseId, grade);
         System.out.println("Grade updated.");
     }
-
-    /** Removes a student from one course without deleting the student. */
     private static void removeFromCourse() throws SQLException {
         int studentId = readInt("Student ID: ");
         int courseId = readInt("Course ID: ");

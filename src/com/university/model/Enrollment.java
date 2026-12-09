@@ -1,6 +1,5 @@
 package com.university.model;
 
-/** Links one student to one course. The grade is on a 4.0 scale and stays null until graded. */
 public class Enrollment {
 
     private int id;

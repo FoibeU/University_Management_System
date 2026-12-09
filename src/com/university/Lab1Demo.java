@@ -6,8 +6,7 @@ import com.university.model.Instructor;
 import com.university.model.Student;
 import com.university.model.UndergraduateStudent;
 import com.university.service.UniversityRegistry;
-
-/** Runs Lab 1 without a database. */
+//Lab 1
 public class Lab1Demo {
 
     public static void main(String[] args) {
@@ -28,7 +27,6 @@ public class Lab1Demo {
         registry.addStudent(aline);
         registry.addStudent(diane);
 
-        // Both students get the same grades: A (4.0) in CS101 and C+ (2.3) in MA110
         registry.enroll(aline, java).setGrade(4.0);
         registry.enroll(aline, math).setGrade(2.3);
         registry.enroll(diane, java).setGrade(4.0);

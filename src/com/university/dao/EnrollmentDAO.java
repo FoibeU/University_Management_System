@@ -20,8 +20,6 @@ public class EnrollmentDAO {
             ps.executeUpdate();
         }
     }
-
-    /** Update enrollment: sets the grade (null clears it). */
     public boolean updateGrade(int studentId, int courseId, Double grade) throws SQLException {
         String sql = "UPDATE enrollments SET grade = ? WHERE student_id = ? AND course_id = ?";
         try (Connection conn = DatabaseConnection.getConnection();

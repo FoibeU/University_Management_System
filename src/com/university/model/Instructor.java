@@ -1,6 +1,5 @@
 package com.university.model;
 
-/** An instructor. Inherits id, name and email from Person. */
 public class Instructor extends Person {
 
     private String department;

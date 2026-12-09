@@ -66,8 +66,6 @@ public abstract class Person {
         }
         this.email = email.trim().toLowerCase();
     }
-
-    /** Emails are unique, so two people with the same email are the same person. */
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;

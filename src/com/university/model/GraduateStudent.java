@@ -1,9 +1,5 @@
 package com.university.model;
 
-/**
- * Graduate GPA is stricter: any grade below 3.0 (a B) is a fail for graduates,
- * so it counts as 0.0 in the average.
- */
 public class GraduateStudent extends Student {
 
     private static final double PASS_MARK = 3.0;

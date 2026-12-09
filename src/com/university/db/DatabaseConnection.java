@@ -10,17 +10,6 @@ import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-/**
- * Opens connections to PostgreSQL.
- * The URL, user and password are read from a .env file in the project folder,
- * so the real password is never written in the code or pushed to GitHub.
- *
- * .env example:
- *   DB_URL=jdbc:postgresql://localhost:5432/university_db
- *   DB_USER=postgres
- *   DB_PASSWORD=your_password
- */
 public class DatabaseConnection {
 
     private static final Map<String, String> settings = loadEnvFile(".env");

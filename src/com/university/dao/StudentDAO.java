@@ -19,11 +19,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-/**
- * All SQL for the students table.
- * Every query uses a PreparedStatement with ? placeholders, so user input is sent as data
- * and can never change the SQL itself (this is what prevents SQL injection).
- */
 public class StudentDAO implements GenericDAO<Student> {
 
     @Override
